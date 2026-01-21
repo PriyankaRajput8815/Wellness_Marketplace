@@ -17,11 +17,10 @@ export function AuthProvider({ children }) {
   }, [user]);
 
   const login = (payload) => {
-    setUser(payload); // payload example: { name, email, role }
+    setUser(payload);  
   };
 
   const logout = () => setUser(null);
-
   return (
     <AuthContext.Provider value={{ user, login, logout }}>
       {children}

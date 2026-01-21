@@ -1,0 +1,553 @@
+{
+  "orders": [
+    {
+      "id": "2",
+      "name": "Herbal Pain Relief Oil",
+      "price": 399,
+      "status": "In Transit",
+      "date": "18 Aug 2025",
+      "image": "https://m.media-amazon.com/images/I/71qSQOU6voL._SL1500_.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Physio Support Belt",
+      "price": 899,
+      "status": "Delivered",
+      "date": "20 Aug 2025",
+      "image": "https://m.media-amazon.com/images/I/81fPKd-2AYL._SL1500_.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Meditation Cushion",
+      "price": 1299,
+      "status": "In Transit",
+      "date": "22 Aug 2025",
+      "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSpoV9iXWdNFK3hJjSo1Qv2LWlQtJbhuhmrTvpazvHyZsqf1DrNDyOyx0AdFlxa2tR1P5ReQMOV-9C6igYWM60rPPD4MgGYIeElpp0jGAcW"
+    }
+  ],
+
+  "products": [ 
+  {
+    "id": "1",
+    "name": "Yoga Mat Premium",
+    "price": 799,
+    "rating": 4.6,
+    "imageUrl": "/images/products/yogamat.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "2",
+    "name": "Herbal Pain Relief Oil",
+    "price": 399,
+    "rating": 4.3,
+    "imageUrl": "/images/products/therapyoilset.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "3",
+    "name": "Meditation Cushion",
+    "price": 1299,
+    "rating": 4.1,
+    "imageUrl": "/images/products/MeditationCushion.webp",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "4",
+    "name": "Foam Roller",
+    "price": 999,
+    "rating": 4.5,
+    "imageUrl": "/images/products/FoamRoller.webp",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "5",
+    "name": "Resistance Bands Set",
+    "price": 599,
+    "rating": 4.4,
+    "imageUrl": "/images/products/resistencebandset.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "6",
+    "name": "Posture Corrector Belt",
+    "price": 749,
+    "rating": 3.9,
+    "imageUrl": "/images/products/poisturecorrectorbelt.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "7",
+    "name": "Acupressure Foot Mat",
+    "price": 899,
+    "rating": 4.2,
+    "imageUrl": "/images/products/footmat.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "8",
+    "name": "Hot Water Bag",
+    "price": 299,
+    "rating": 4.0,
+    "imageUrl": "/images/products/hotwaterbag.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "9",
+    "name": "Electric Heating Pad",
+    "price": 1499,
+    "rating": 4.6,
+    "imageUrl": "/images/products/electricheatingpad.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "10",
+    "name": "Knee Support Cap",
+    "price": 499,
+    "rating": 3.8,
+    "imageUrl": "/images/products/kneesupport.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "11",
+    "name": "Ankle Support Brace",
+    "price": 449,
+    "rating": 4.1,
+    "imageUrl": "/images/products/anklesupport.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "12",
+    "name": "Back Massager",
+    "price": 1799,
+    "rating": 4.7,
+    "imageUrl": "/images/products/backmassager.jpg",
+    "category": "Massage"
+  },
+  {
+    "id": "13",
+    "name": "Neck Massager Pillow",
+    "price": 1999,
+    "rating": 4.5,
+    "imageUrl": "/images/products/neckmassager.jpg",
+    "category": "Massage"
+  },
+  {
+    "id": "14",
+    "name": "Aroma Therapy Oil Set",
+    "price": 699,
+    "rating": 4.3,
+    "imageUrl": "/images/products/therapyoilset.jpg",
+    "category": "Therapy Tools"
+  },
+  {
+    "id": "15",
+    "name": "Yoga Blocks (Pair)",
+    "price": 499,
+    "rating": 4.4,
+    "imageUrl": "/images/products/yogablocks.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "16",
+    "name": "Skipping Rope Fitness",
+    "price": 299,
+    "rating": 4.0,
+    "imageUrl": "/images/products/rope.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "17",
+    "name": "Hand Grip Strengthener",
+    "price": 199,
+    "rating": 3.7,
+    "imageUrl": "/images/products/grip.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "18",
+    "name": "Balance Disc",
+    "price": 1199,
+    "rating": 4.2,
+    "imageUrl": "/images/products/balancedisc.jpg",
+    "category": "Fitness Products"
+  },
+  {
+    "id": "19",
+    "name": "Sleep Support Memory Pillow",
+    "price": 1599,
+    "rating": 4.6,
+    "imageUrl": "/images/products/sleepsupport.jpg",
+    "category": "Therapy Tools"
+  }
+],
+  "practitioners-list": [
+    {
+      "id": "1",
+      "name": "Dr. Rahul Sharma",
+      "specialization": "Physiotherapy",
+      "experience": "5 Years",
+      "fee": 600,
+      "rating": 4.5,
+      "reviews": 120,
+      "image": "https://i.pravatar.cc/150?img=12"
+    },
+    {
+      "id": "2",
+      "name": "Dr. Neha Verma",
+      "specialization": "Mental Wellness",
+      "experience": "4 Years",
+      "fee": 800,
+      "rating": 4.3,
+      "reviews": 76,
+      "image": "https://i.pravatar.cc/150?img=32"
+    },
+    {
+      "id": "3",
+      "name": "Dr. Aman Gupta",
+      "specialization": "Yoga Therapy",
+      "experience": "6 Years",
+      "fee": 500,
+      "rating": 3.6,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=45"
+    },
+    {
+      "id": "4",
+      "name": "Dr. Pooja Mehta",
+      "specialization": "Clinical Psychology",
+      "experience": "7 Years",
+      "fee": 1000,
+      "rating": 3.9,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=47"
+    },
+    {
+      "id": "5",
+      "name": "Dr. Rakesh Singh",
+      "specialization": "Orthopedc Therapy",
+      "experience": "8 Years",
+      "fee": 900,
+      "rating": 4.5,
+      "reviews": 120,
+      "image": "https://i.pravatar.cc/150?img=59"
+    },
+    {
+      "id": "6",
+      "name": "Dr. Kavita Joshi",
+      "specialization": "Ayurveda",
+      "experience": "10 Years",
+      "fee": 700,
+      "rating": 4.2,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=28"
+    },
+    {
+      "id": "7",
+      "name": "Dr. Ankit Malhotra",
+      "specialization": "Sports Physiotherapy",
+      "experience": "5 Years",
+      "fee": 850,
+      "rating": 4.7,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=15"
+    },
+    {
+      "id": "8",
+      "name": "Dr. Sneha Kapoor",
+      "specialization": "Meditation Therapy",
+      "experience": "6 Years",
+      "fee": 550,
+      "rating": 4.3,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=20"
+    },
+    {
+      "id": "9",
+      "name": "Dr. Mohit Arora",
+      "specialization": "Pain Management",
+      "experience": "9 Years",
+      "fee": 950,
+      "rating": 3.9,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=8"
+    },
+    {
+      "id": "10",
+      "name": "Dr. Riya Saxena",
+      "specialization": "Mental Health Counseling",
+      "experience": "3 Years",
+      "fee": 650,
+      "rating": 4.3,
+      "reviews": 76,
+      "image": "https://i.pravatar.cc/150?img=36"
+    },
+    {
+      "id": "11",
+      "name": "Dr. Sandeep Khanna",
+      "specialization": "Rehabilitation Therapy",
+      "experience": "11 Years",
+      "fee": 1100,
+      "rating": 4.5,
+      "reviews": 120,
+      "image": "https://i.pravatar.cc/150?img=61"
+    },
+    {
+      "id": "12",
+      "name": "Dr. Nisha Bansal",
+      "specialization": "Women Wellness",
+      "experience": "6 Years",
+      "fee": 750,
+      "rating": 4.4,
+      "reviews": 89,
+      "image": "https://i.pravatar.cc/150?img=39"
+    },
+    {
+      "id": "13",
+      "name": "Dr. Arjun Patel",
+      "specialization": "Posture Correction",
+      "experience": "4 Years",
+      "fee": 500,
+      "rating": 4.6,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=18"
+    },
+    {
+      "id": "14",
+      "name": "Dr. Meenal Chawla",
+      "specialization": "Stress Management",
+      "experience": "7 Years",
+      "fee": 900,
+      "rating": 4.5,
+      "reviews": 120,
+      "image": "https://i.pravatar.cc/150?img=50"
+    },
+    {
+      "id": "15",
+      "name": "Dr. Varun Desai",
+      "specialization": "Holistic Healing",
+      "experience": "12 Years",
+      "fee": 1200,
+      "rating": 3.4,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=67"
+    },
+    {
+      "id": "16",
+      "name": "Dr. Aditi Rao",
+      "specialization": "Mindfulness Therapy",
+      "experience": "5 Years",
+      "fee": 700,
+      "rating": 4,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=24"
+    },
+    {
+      "id": "17",
+      "name": "Dr. Kunal Mehra",
+      "specialization": "Chronic Pain Therapy",
+      "experience": "8 Years",
+      "fee": 950,
+      "rating": 4.5,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=56"
+    },
+    {
+      "id": "18",
+      "name": "Dr. Pankaj Yadav",
+      "specialization": "Spine Care",
+      "experience": "9 Years",
+      "fee": 1000,
+      "rating": 3.7,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=63"
+    },
+    {
+      "id": "19",
+      "name": "Dr. Shalini Gupta",
+      "specialization": "Emotional Wellness",
+      "experience": "6 Years",
+      "fee": 800,
+      "rating": 4,
+      "reviews": 110,
+      "image": "https://i.pravatar.cc/150?img=42"
+    },
+    {
+      "id": "20",
+      "name": "Dr. Rohit Mishra",
+      "specialization": "Lifestyle Coaching",
+      "experience": "4 Years",
+      "rating": 4.5,
+      "reviews": 120,
+      "fee": 600,
+      "image": "https://i.pravatar.cc/150?img=14"
+    }
+  ],
+   "slots": [
+  { "id": "1", "practitionerId": 1, "time": "09:00 AM" },
+  { "id": "2", "practitionerId": 1, "time": "11:00 AM" },
+  { "id": "3", "practitionerId": 1, "time": "04:00 PM" },
+
+  { "id": "4", "practitionerId": 2, "time": "10:00 AM" },
+  { "id": "5", "practitionerId": 2, "time": "01:00 PM" },
+  { "id": "6", "practitionerId": 2, "time": "06:00 PM" },
+
+  { "id": "7", "practitionerId": 3, "time": "08:30 AM" },
+  { "id": "8", "practitionerId": 3, "time": "12:00 PM" },
+  { "id": "9", "practitionerId": 3, "time": "05:30 PM" },
+
+  { "id": "10", "practitionerId": 4, "time": "09:30 AM" },
+  { "id": "11", "practitionerId": 4, "time": "02:00 PM" },
+  { "id": "12", "practitionerId": 4, "time": "07:00 PM" },
+
+  { "id": "13", "practitionerId": 5, "time": "10:00 AM" },
+  { "id": "14", "practitionerId": 5, "time": "01:00 PM" },
+  { "id": "15", "practitionerId": 5, "time": "04:30 PM" },
+
+  { "id": "16", "practitionerId": 6, "time": "09:00 AM" },
+  { "id": "17", "practitionerId": 6, "time": "11:00 AM" },
+  { "id": "18", "practitionerId": 6, "time": "06:00 PM" },
+
+  { "id": "19", "practitionerId": 7, "time": "09:30 AM" },
+  { "id": "20", "practitionerId": 7, "time": "12:30 PM" },
+  { "id": "21", "practitionerId": 7, "time": "05:30 PM" },
+
+  { "id": "22", "practitionerId": 8, "time": "08:00 AM" },
+  { "id": "23", "practitionerId": 8, "time": "01:00 PM" },
+  { "id": "24", "practitionerId": 8, "time": "06:30 PM" },
+
+  { "id": "25", "practitionerId": 9, "time": "10:00 AM" },
+  { "id": "26", "practitionerId": 9, "time": "03:00 PM" },
+  { "id": "27", "practitionerId": 9, "time": "07:00 PM" },
+
+  { "id": "28", "practitionerId": 10, "time": "09:30 AM" },
+  { "id": "29", "practitionerId": 10, "time": "01:30 PM" },
+  { "id": "30", "practitionerId": 10, "time": "06:00 PM" },
+
+  { "id": "31", "practitionerId": 11, "time": "10:00 AM" },
+  { "id": "32", "practitionerId": 11, "time": "02:00 PM" },
+  { "id": "33", "practitionerId": 11, "time": "05:30 PM" },
+
+  { "id": "34", "practitionerId": 12, "time": "09:00 AM" },
+  { "id": "35", "practitionerId": 12, "time": "12:30 PM" },
+  { "id": "36", "practitionerId": 12, "time": "06:30 PM" },
+
+  { "id": "37", "practitionerId": 13, "time": "10:00 AM" },
+  { "id": "38", "practitionerId": 13, "time": "01:00 PM" },
+  { "id": "39", "practitionerId": 13, "time": "05:00 PM" },
+
+  { "id": "40", "practitionerId": 14, "time": "09:30 AM" },
+  { "id": "41", "practitionerId": 14, "time": "02:30 PM" },
+  { "id": "42", "practitionerId": 14, "time": "06:30 PM" },
+
+  { "id": "43", "practitionerId": 15, "time": "10:30 AM" },
+  { "id": "44", "practitionerId": 15, "time": "01:30 PM" },
+  { "id": "45", "practitionerId": 15, "time": "07:00 PM" },
+
+  { "id": "46", "practitionerId": 16, "time": "09:00 AM" },
+  { "id": "47", "practitionerId": 16, "time": "02:30 PM" },
+  { "id": "48", "practitionerId": 16, "time": "06:00 PM" },
+
+  { "id": "49", "practitionerId": 17, "time": "10:00 AM" },
+  { "id": "50", "practitionerId": 17, "time": "03:00 PM" },
+  { "id": "51", "practitionerId": 17, "time": "06:00 PM" },
+
+  { "id": "52", "practitionerId": 18, "time": "09:00 AM" },
+  { "id": "53", "practitionerId": 18, "time": "01:00 PM" },
+  { "id": "54", "practitionerId": 18, "time": "05:00 PM" },
+
+  { "id": "55", "practitionerId": 19, "time": "10:00 AM" },
+  { "id": "56", "practitionerId": 19, "time": "02:00 PM" },
+  { "id": "57", "practitionerId": 19, "time": "06:30 PM" },
+
+  { "id": "58", "practitionerId": 20, "time": "09:30 AM" },
+  { "id": "59", "practitionerId": 20, "time": "01:00 PM" },
+  { "id": "60", "practitionerId": 20, "time": "05:00 PM" }
+],
+  "appointments": [
+    {
+      "id": "1767171564776",
+      "practitionerId": "1",
+      "practitionerName": "Dr. Rahul Sharma",
+      "date": "2026-02-01",
+      "slot": "11:00 AM",
+      "status": "Pending"
+    },
+    {
+      "id": "1767173427210",
+      "practitionerId": "1",
+      "practitionerName": "Dr. Rahul Sharma",
+      "date": "2026-04-01",
+      "slot": "09:00 AM",
+      "status": "Pending"
+    },
+    {
+      "id": "6864",
+      "practitionerId": "1",
+      "practitionerName": "Dr. Rahul Sharma",
+      "specialization": "Physiotherapy",
+      "date": "2026-02-01",
+      "time": "09:00 AM",
+      "status": "Pending"
+    },
+    {
+      "id": "9b99",
+      "practitionerId": "2",
+      "practitionerName": "Dr. Neha Verma",
+      "specialization": "Mental Wellness",
+      "date": "2025-02-01",
+      "time": "10:00 AM",
+      "status": "Pending"
+    },
+    {
+      "id": "e36b",
+      "practitionerId": "2",
+      "practitionerName": "Dr. Neha Verma",
+      "specialization": "Mental Wellness",
+      "patientName": "Abcd ",
+      "problem": "stress",
+      "date": "2026-01-10",
+      "time": "10:00 AM",
+      "status": "Pending"
+    },
+    {
+      "id": "5840",
+      "practitionerId": "1",
+      "practitionerName": "Dr. Rahul Sharma",
+      "specialization": "Physiotherapy",
+      "patientName": "abcd",
+      "problem": "baxjc",
+      "date": "2026-01-16",
+      "time": "11:00 AM",
+      "status": "Pending"
+    }
+  ],
+ "forumPosts": [
+    {
+      "id": 1,
+      "title": "How to manage anxiety naturally?",
+      "description": "I feel anxious daily, any natural remedies?",
+      "askedBy": "patient",
+      "author": "Priyanka",
+      "date": "2026-01-16",
+      "answers": [
+        {
+          "id": 101,
+          "answeredBy": "practitioner",
+          "name": "Dr. Sharma",
+          "verified": true,
+          "text": "Daily breathing exercises and yoga help a lot.",
+          "date": "2026-01-16",
+          "comments": [
+            {
+              "id": 201,
+              "role": "patient",
+              "name": "Amit",
+              "text": "Thanks doctor, helpful!",
+              "date": "2026-01-16"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

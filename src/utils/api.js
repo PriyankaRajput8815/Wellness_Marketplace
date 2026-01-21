@@ -1,14 +1,20 @@
-import axios from "axios";
-
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:5000/api";
-
-const instance = axios.create({
-  baseURL: API_BASE,
-});
-
-export const setAuthToken = (token) => {
-  if (token) instance.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-  else delete instance.defaults.headers.common["Authorization"];
+// src/utils/api.js → now a localStorage helper
+export const getItem = (key) => {
+  return JSON.parse(localStorage.getItem(key)) || null;
 };
 
-export default instance;
+export const setItem = (key, value) => {
+  localStorage.setItem(key, JSON.stringify(value));
+};
+
+export const removeItem = (key) => {
+  localStorage.removeItem(key);
+};
+
+// Example: mock login
+export const login = (email, role) => {
+  // just save role to localStorage
+  localStorage.setItem("role", role);
+  localStorage.setItem("user", JSON.stringify({ email, role, name: email.split("@")[0] }));
+  return { success: true };
+};

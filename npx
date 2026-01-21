@@ -1,0 +1,23 @@
+JSON Server started on PORT :3001
+Press CTRL-C to stop
+Watching public/db.json...
+
+(˶ᵔ ᵕ ᵔ˶)
+
+Index:
+http://localhost:3001/
+
+Static files:
+Serving ./public directory if it exists
+
+Endpoints:
+http://localhost:3001/orders
+http://localhost:3001/products
+http://localhost:3001/practitioners-list
+http://localhost:3001/slots
+http://localhost:3001/appointments
+http://localhost:3001/forumPosts
+ 
+
+
+

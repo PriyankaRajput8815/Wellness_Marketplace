@@ -4,8 +4,8 @@ export default function Profile() {
   const role = localStorage.getItem("role");
   const stored =
     role === "patient"
-      ? localStorage.getItem("patientProfile")
-      : localStorage.getItem("practitionerProfile");
+      ? localStorage.getItem("patient/ProfileSetup")
+      : localStorage.getItem("practitioner/ProfileSetup");
 
   const [profile, setProfile] = useState(stored ? JSON.parse(stored) : {});
 
@@ -15,7 +15,7 @@ export default function Profile() {
 
   const handleSave = () => {
     localStorage.setItem(
-      role === "patient" ? "patientProfile" : "practitionerProfile",
+      role === "patient" ? "patient/ProfileSetup" : "practitioner/ProfileSetup",
       JSON.stringify(profile)
     );
     alert("Profile Updated");
