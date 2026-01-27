@@ -1,33 +1,37 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("user")) || null;
-    } catch {
-      return null;
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(
+    JSON.parse(localStorage.getItem("authUser")) || null
+  );
+  const [role, setRole] = useState(
+    localStorage.getItem("role") || null
+  );
+
+  const login = (userData, userRole = null) => {
+    setUser(userData);
+    localStorage.setItem("authUser", JSON.stringify(userData));
+
+    if (userRole) {
+      setRole(userRole);
+      localStorage.setItem("role", userRole);
     }
-  });
-
-  useEffect(() => {
-    if (user) localStorage.setItem("user", JSON.stringify(user));
-    else localStorage.removeItem("user");
-  }, [user]);
-
-  const login = (payload) => {
-    setUser(payload);  
   };
 
-  const logout = () => setUser(null);
+  const logout = () => {
+    setUser(null);
+    setRole(null);
+    localStorage.removeItem("authUser");
+    localStorage.removeItem("role");
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, role, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
-}
+};
 
-export function useAuth() {
-  return useContext(AuthContext);
-}
+export const useAuth = () => useContext(AuthContext);

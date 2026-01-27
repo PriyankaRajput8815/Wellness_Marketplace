@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const specializationOptions = [
   "Physiotherapy",
@@ -13,136 +14,90 @@ const specializationOptions = [
   "Other",
 ];
 
-const degreeOptions = [
-  "BPT (Bachelor of Physiotherapy)",
-  "MPT (Master of Physiotherapy)",
-  "MBBS",
-  "BSc Nursing",
-  "MSc Psychology",
-  "Diploma in Ayurveda",
-  "Certificate in Yoga",
-  "Other",
-];
-
 export default function PractitionerProfileSetup() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const fileRef = useRef();
-  const docRef = useRef();
-
-  const user = JSON.parse(localStorage.getItem("user"));
-  const savedProfile = JSON.parse(localStorage.getItem("practitionerProfile"));
 
   const [profile, setProfile] = useState({
     name: "",
     email: "",
     phone: "",
-    experience: "",
-    fees: "",
-    bio: "",
-    degree: "",
-    customDegree: "",
     address: "",
-    specializations: [],
-    customSpecialization: "",
-    photo: null,
-    document: null,
-    documentName: "",
+    experience: "",
+    fee: "",
+    specialization: "",
+    bio: "",
+    photo: "",
   });
 
+  // 🔐 LOAD PROFILE (EMAIL BASED)
   useEffect(() => {
-    if (savedProfile) {
-      setProfile(savedProfile);
-    } else if (user) {
-      setProfile((p) => ({
-        ...p,
-        name: user.name || "",
-        email: user.email || "",
-      }));
-    }
-  }, []);
+    if (!user?.email) return;
 
+    const saved = localStorage.getItem(
+      `practitioner_profile_${user.email}`
+    );
+
+    if (saved) {
+      setProfile(JSON.parse(saved));
+    } else {
+      setProfile({
+        name: "",
+        email: user.email,
+        phone: "",
+        address: "",
+        experience: "",
+        fee: "",
+        specialization: "",
+        bio: "",
+        photo: "",
+      });
+    }
+  }, [user]);
+
+  // INPUT CHANGE
+  const handleChange = (e) => {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
+  };
+
+  // PHOTO UPLOAD
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
     const reader = new FileReader();
-    reader.onload = () => setProfile((p) => ({ ...p, photo: reader.result }));
+    reader.onload = () =>
+      setProfile({ ...profile, photo: reader.result });
     reader.readAsDataURL(file);
   };
 
-  const removePhoto = () => setProfile((p) => ({ ...p, photo: null }));
-
-  const handleDocumentUpload = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    setProfile((p) => ({
-      ...p,
-      document: file,
-      documentName: file.name,
-    }));
+  const removePhoto = () => {
+    setProfile({ ...profile, photo: "" });
   };
 
-  const toggleSpecialization = (s) => {
-    if (s === "Other") {
-      if (!profile.specializations.includes("Other")) {
-        setProfile((p) => ({
-          ...p,
-          specializations: [...p.specializations, "Other"],
-          customSpecialization: "",
-        }));
-      } else {
-        setProfile((p) => ({
-          ...p,
-          specializations: p.specializations.filter((x) => x !== "Other"),
-          customSpecialization: "",
-        }));
-      }
-    } else {
-      setProfile((p) => ({
-        ...p,
-        specializations: p.specializations.includes(s)
-          ? p.specializations.filter((x) => x !== s)
-          : [...p.specializations.filter(x => x !== "Other"), s],
-      }));
-    }
-  };
-
+  // 💾 SAVE PROFILE
   const handleSave = () => {
-    // Save custom values if "Other" selected
-    const finalProfile = {
-      ...profile,
-      degree:
-        profile.degree === "Other" ? profile.customDegree : profile.degree,
-      specializations: profile.specializations.includes("Other")
-        ? [...profile.specializations.filter((x) => x !== "Other"), profile.customSpecialization]
-        : profile.specializations,
-    };
-
-    localStorage.setItem("practitionerProfile", JSON.stringify(finalProfile));
     localStorage.setItem(
-      "user",
-      JSON.stringify({
-        ...user,
-        name: finalProfile.name,
-        photo: finalProfile.photo,
-      })
+      `practitioner_profile_${user.email}`,
+      JSON.stringify(profile)
     );
-
-    window.dispatchEvent(new Event("storage"));
     navigate("/practitioner/dashboard");
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center px-4 py-10">
-      <div className="w-full max-w-2xl bg-white p-8 rounded-2xl shadow-lg">
-        <h2 className="text-2xl font-bold text-center text-blue-700 mb-6">
+    <div className="min-h-screen bg-gray-100 flex justify-center pt-10">
+      <div className="bg-white w-full max-w-2xl rounded-xl shadow p-6">
+        <h2 className="text-2xl font-bold text-center mb-6">
           Practitioner Profile
         </h2>
 
-         {/* PROFILE PHOTO */}
+        {/* PHOTO */}
         <div className="flex flex-col items-center mb-6">
           <div
             onClick={() => fileRef.current.click()}
-            className="w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold cursor-pointer overflow-hidden">
+            className="w-24 h-24 rounded-full bg-green-600 text-white flex items-center justify-center text-3xl font-bold cursor-pointer overflow-hidden"
+          >
             {profile.photo ? (
               <img
                 src={profile.photo}
@@ -150,139 +105,111 @@ export default function PractitionerProfileSetup() {
                 className="w-full h-full object-cover"
               />
             ) : (
-              profile.name?.charAt(0)?.toUpperCase() || "U"
+              profile.name?.charAt(0)?.toUpperCase() || "P"
             )}
           </div>
 
           {profile.photo && (
-            <button onClick={removePhoto} className="mt-2 text-sm text-red-600">
+            <button
+              onClick={removePhoto}
+              className="text-sm text-red-600 mt-2"
+            >
               Remove Photo
             </button>
           )}
 
           <input
-            ref={fileRef}
             type="file"
+            ref={fileRef}
             className="hidden"
             accept="image/*"
             onChange={handlePhotoChange}
           />
         </div>
 
-        {/* BASIC INFO */}
-        <div className="space-y-4">
+        {/* FORM */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
+            type="text"
+            name="name"
             placeholder="Full Name"
             value={profile.name}
-            onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-            className="w-full p-3 border rounded-lg"
+            onChange={handleChange}
+            className="border p-3 rounded"
           />
 
           <input
+            type="email"
+            name="email"
             placeholder="Email"
             value={profile.email}
             disabled
-            className="w-full p-3 border rounded-lg bg-gray-100"
+            className="border p-3 rounded bg-gray-100"
           />
 
           <input
-            placeholder="Phone"
+            type="text"
+            name="phone"
+            placeholder="Phone Number"
             value={profile.phone}
-            onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-            className="w-full p-3 border rounded-lg"
+            onChange={handleChange}
+            className="border p-3 rounded"
           />
 
           <input
-            placeholder="Experience (years)"
-            type="number"
-            value={profile.experience}
-            onChange={(e) =>
-              setProfile({ ...profile, experience: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          />
-
-          <input
-            placeholder="Consultation Fees (₹)"
-            type="number"
-            value={profile.fees}
-            onChange={(e) => setProfile({ ...profile, fees: e.target.value })}
-            className="w-full p-3 border rounded-lg"
-          />
-
-          <textarea
-            placeholder="Address"
-            rows="2"
+            type="text"
+            name="address"
+            placeholder="Clinic / Address"
             value={profile.address}
-            onChange={(e) => setProfile({ ...profile, address: e.target.value })}
-            className="w-full p-3 border rounded-lg"
+            onChange={handleChange}
+            className="border p-3 rounded"
           />
+
+          <input
+            type="number"
+            name="experience"
+            placeholder="Experience (years)"
+            value={profile.experience}
+            onChange={handleChange}
+            className="border p-3 rounded"
+          />
+
+          <input
+            type="number"
+            name="fee"
+            placeholder="Consultation Fee (₹)"
+            value={profile.fee}
+            onChange={handleChange}
+            className="border p-3 rounded"
+          />
+
+          <select
+            name="specialization"
+            value={profile.specialization}
+            onChange={handleChange}
+            className="border p-3 rounded md:col-span-2"
+          >
+            <option value="">Select Specialization</option>
+            {specializationOptions.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
 
           <textarea
-            placeholder="Bio / About You"
-            rows="4"
+            name="bio"
+            placeholder="Short Bio / About You"
             value={profile.bio}
-            onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
-            className="w-full p-3 border rounded-lg"
+            onChange={handleChange}
+            rows="4"
+            className="border p-3 rounded md:col-span-2"
           />
         </div>
-
-        {/* DEGREE */}
-        <h3 className="mt-6 mb-2 font-semibold">Degree / Qualification</h3>
-        <select
-          value={profile.degree}
-          onChange={(e) => setProfile({ ...profile, degree: e.target.value })}
-          className="w-full p-3 border rounded-lg mb-2"
-        >
-          <option value="">Select Degree</option>
-          {degreeOptions.map((deg) => (
-            <option key={deg} value={deg}>{deg}</option>
-          ))}
-        </select>
-
-        {profile.degree === "Other" && (
-          <input
-            placeholder="Enter your Degree"
-            value={profile.customDegree}
-            onChange={(e) =>
-              setProfile({ ...profile, customDegree: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg mb-4"
-          />
-        )}
-
-        {/* SPECIALIZATIONS */}
-        <h3 className="mt-2 mb-2 font-semibold">Specializations</h3>
-        <div className="flex flex-wrap gap-2 mb-2">
-          {specializationOptions.map((s) => (
-            <button
-              key={s}
-              onClick={() => toggleSpecialization(s)}
-              className={`px-3 py-1 rounded-full text-sm border ${
-                profile.specializations.includes(s)
-                  ? "bg-blue-600 text-white"
-                  : "bg-white"
-              }`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-
-        {profile.specializations.includes("Other") && (
-          <input
-            placeholder="Enter your Specialization"
-            value={profile.customSpecialization}
-            onChange={(e) =>
-              setProfile({ ...profile, customSpecialization: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg mb-4"
-          />
-        )}
 
         <button
           onClick={handleSave}
-          className="mt-6 w-full bg-blue-600 text-white py-3 rounded-xl font-semibold"
+          className="w-full bg-green-600 text-white py-3 rounded mt-6 font-semibold hover:bg-green-700"
         >
           Save & Continue
         </button>
@@ -290,8 +217,3 @@ export default function PractitionerProfileSetup() {
     </div>
   );
 }
-
-
-
-
-

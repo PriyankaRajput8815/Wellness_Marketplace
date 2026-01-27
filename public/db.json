@@ -16,12 +16,68 @@
       "date": "20 Aug 2025",
       "image": "https://m.media-amazon.com/images/I/81fPKd-2AYL._SL1500_.jpg"
     },
-    {
+      {
       "id": "4",
+      "name": "Yoga Mat Premium",
+      "price": 456,
+      "status": "In Transit",
+      "date": "23 Aug 2025",
+      "image": "/images/products/yogamat.jpg"
+    },
+      {
+      "id": "5",
+      "name": "Aroma Therapy Oil Set",
+      "price": 600,
+      "status": "Delivered",
+      "date": "26 Aug 2025",
+      "image": "/images/products/therapyoilset.jpg"
+    },
+      {
+      "id": "6",
+      "name": "Foam Roller",
+      "price": 799,
+      "status": "In Transit",
+      "date": "27 Aug 2025",
+      "image": "/images/products/FoamRoller.webp"
+    },
+      {
+      "id": "7",
+      "name": "Back Massager",
+      "price": 899,
+      "status": "Delivered",
+      "date": "20 Aug 2025",
+      "image": "/images/products/backmassager.jpg"
+    },
+      {
+      "id": "8",
+      "name": "Physio Support Belt",
+      "price": 899,
+      "status": "Delivered",
+      "date": "20 Aug 2025",
+      "image": "/images/products/sleepsupport.jpg"
+    },
+      {
+      "id": "9",
+      "name": "Resistance Bands Set",
+      "price": 399,
+      "status": "In Transit",
+      "date": "1 Oct 2025",
+      "image": "/images/products/resistencebandset.jpg"
+    },
+      {
+      "id": "10",
+      "name": "Hot Water Bag",
+      "price": 299,
+      "status": "Delivered",
+      "date": "16 Oct 2025",
+      "image": "/images/products/hotwaterbag.jpg"
+    },
+    {
+      "id": "11",
       "name": "Meditation Cushion",
       "price": 1299,
       "status": "In Transit",
-      "date": "22 Aug 2025",
+      "date": "20 Oct 2025",
       "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSpoV9iXWdNFK3hJjSo1Qv2LWlQtJbhuhmrTvpazvHyZsqf1DrNDyOyx0AdFlxa2tR1P5ReQMOV-9C6igYWM60rPPD4MgGYIeElpp0jGAcW"
     }
   ],
@@ -548,6 +604,34 @@
           ]
         }
       ]
+    },
+     {
+      "id": 2,
+      "title": "Best exercises for lower back pain?",
+      "description": "I have mild lower back pain due to long sitting hours.",
+      "askedBy": "patient",
+      "author": "Yash",
+      "date": "2026-01-17",
+      "answers": [
+        {
+          "id": 102,
+          "answeredBy": "practitioner",
+          "name": "Dr. Varun Desai",
+          "verified": true,
+          "text": "Stretching exercises like cat-cow pose, hamstring stretches, and regular walking can significantly help.",
+          "date": "2026-01-17",
+          "comments": [
+            {
+              "id": 202,
+              "role": "patient",
+              "name": "Shruti",
+              "text": "Thanks doctor, helpful!",
+              "date": "2026-01-16"
+            }
+          ]
+        }
+      ]
     }
+
   ]
 }

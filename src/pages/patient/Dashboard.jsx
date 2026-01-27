@@ -1,44 +1,47 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext"; // ✅ IMPORTANT
 import PatientSidebar from "../../components/PatientSidebar";
 import { FaHeartbeat, FaCalendarCheck, FaHistory } from "react-icons/fa";
 
 export default function PatientDashboard() {
   const navigate = useNavigate();
-  const patient = JSON.parse(localStorage.getItem("patientProfile"));
+  const { user, role } = useAuth(); // ✅ FIX: user & role defined
+
+  const [patient, setPatient] = useState(null);
   const [appointments, setAppointments] = useState([]);
 
   useEffect(() => {
-    if (!patient?.name) return;
+    // 🔐 Auth check
+    if (!user || role !== "patient") {
+      navigate("/login");
+      return;
+    }
 
-    const stored = JSON.parse(localStorage.getItem("appointments")) || [];
-    const now = new Date();
-
-    const mine = stored
-      .filter((a) => a.patientName === patient.name)
-      .map((a) => {
-        if (["Pending", "Rescheduled"].includes(a.status)) {
-          const time = new Date(`${a.date} ${a.time}`);
-          if (time < now) return { ...a, status: "Completed" };
-        }
-        return a;
-      });
-
-    const others = stored.filter((a) => a.patientName !== patient.name);
-
-    localStorage.setItem(
-      "appointments",
-      JSON.stringify([...others, ...mine])
+    // 📦 Load patient profile
+    const savedProfile = JSON.parse(
+      localStorage.getItem(`patient_profile_${user.email}`)
     );
-    setAppointments(mine);
-  }, [patient]);
+
+    if (!savedProfile) {
+      navigate("/patient/profile");
+      return;
+    }
+
+    setPatient(savedProfile);
+
+    // 📅 Load appointments
+    const stored = JSON.parse(localStorage.getItem("appointments")) || [];
+    setAppointments(
+      stored.filter((a) => a.patientName === savedProfile.name)
+    );
+  }, [user, role, navigate]);
 
   const cancelAppointment = (id) => {
     if (!window.confirm("Cancel appointment?")) return;
 
     const stored = JSON.parse(localStorage.getItem("appointments")) || [];
     const updated = stored.filter((a) => a.id !== id);
-
     localStorage.setItem("appointments", JSON.stringify(updated));
     setAppointments((prev) => prev.filter((a) => a.id !== id));
   };
@@ -55,13 +58,14 @@ export default function PatientDashboard() {
       <PatientSidebar />
 
       <div className="flex-1 p-8 space-y-8 border-l border-gray-200">
-
         {/* WELCOME */}
         <div className="relative bg-gradient-to-r from-blue-600 to-green-500 rounded-3xl p-10 text-white shadow-xl">
           <div className="flex items-center gap-4">
-            <FaHeartbeat className="text-5xl animate-pulse" />
+            <FaHeartbeat className="text-5xl animate-bounce" />
             <div>
-              <h1 className="text-3xl font-bold">Welcome, {patient.name}</h1>
+              <h1 className="text-3xl font-bold">
+                Welcome, {patient.name}
+              </h1>
               <p className="text-white/90 text-sm">
                 Your wellness journey starts here 🌸
               </p>
@@ -103,10 +107,7 @@ export default function PatientDashboard() {
                 onCancel={() => cancelAppointment(a.id)}
                 onReschedule={() =>
                   navigate(`/patient/practitioner/${a.practitionerId}`, {
-                    state: {
-                      reschedule: true,
-                      appointmentId: a.id,
-                    },
+                    state: { reschedule: true, appointmentId: a.id },
                   })
                 }
               />
@@ -135,11 +136,12 @@ export default function PatientDashboard() {
             ))
           )}
         </GlassCard>
-
       </div>
     </div>
   );
 }
+
+/* ---------------- REUSABLE COMPONENTS ---------------- */
 
 const ActionCard = ({ icon, title, color, onClick }) => (
   <button
@@ -165,19 +167,21 @@ const AppointmentCard = ({ a, onCancel, onReschedule }) => (
     <div>
       <p className="font-semibold text-gray-800">{a.specialization}</p>
       <p className="text-sm text-gray-600">{a.practitionerName}</p>
-      <p className="text-xs text-gray-500">{a.date} • {a.time}</p>
+      <p className="text-xs text-gray-500">
+        {a.date} • {a.time}
+      </p>
       <span className="text-xs text-gray-400">{a.status}</span>
     </div>
     <div className="flex gap-2">
       <button
         onClick={onReschedule}
-        className="px-5 py-2 w-25 bg-yellow-400 text-white font-semibold rounded-3xl hover:bg-yellow-500 transition shadow"
+        className="px-5 py-2 bg-yellow-400 text-white font-semibold rounded-3xl hover:bg-yellow-500 transition shadow"
       >
         Reschedule
       </button>
       <button
         onClick={onCancel}
-        className="px-5 py-2 w-25 bg-red-500 text-white font-semibold rounded-3xl hover:bg-red-600 transition shadow"
+        className="px-5 py-2 bg-red-500 text-white font-semibold rounded-3xl hover:bg-red-600 transition shadow"
       >
         Cancel
       </button>
@@ -188,10 +192,3 @@ const AppointmentCard = ({ a, onCancel, onReschedule }) => (
 const Empty = ({ text }) => (
   <p className="text-gray-400 text-center py-6">{text}</p>
 );
-
-
-
-
-
-
-

@@ -27,17 +27,17 @@ export default function Home() {
   return (
     <div className="font-sans">
       {/* ================= HERO ================= */}
-      <section className="bg-gradient-to-r from-blue-200 to-green-200 min-h-[90vh] flex items-center px-10">
+      <section className="bg-gradient-to-r from-blue-100 to-green-100 min-h-[90vh] flex items-center px-10">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
               Your Wellness,
-              <span className="block text-blue-600">
+              <span className="block text-green-600">
                 Our Medical Responsibility
               </span>
             </h1>
 
-            <p className="mt-5 text-gray-600 text-lg max-w-lg">
+            <p className="mt-5 text-red-600 text-lg max-w-lg">
               A trusted wellness marketplace connecting patients with certified
               healthcare and wellness professionals — safely, securely and
               efficiently.
@@ -46,34 +46,26 @@ export default function Home() {
             <div className="mt-8 flex gap-4">
               <button
                 onClick={handleGetStarted}
-                className="px-8 py-3 rounded-full bg-blue-600 text-white font-semibold shadow-lg hover:bg-blue-700 transition"
-              >
+                className="px-8 py-3 rounded-full bg-blue-600 text-white font-semibold shadow-lg hover:bg-blue-700 transition">
                 Book Appointment
-              </button>
-
-              <button
-                onClick={() => navigate("/about")}
-                className="px-8 py-3 rounded-full border border-blue-600 text-blue-600 font-semibold hover:bg-blue-50 transition"
-              >
-                Learn More
               </button>
             </div>
           </div>
 
           <div className="flex justify-center">
             <img
-              src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3"
+              src="https://thumbs.dreamstime.com/b/global-healthcare-innovation-concept-doctor-earth-sustainable-medicine-health-awareness-illustration-medical-professional-353574850.jpg"
               alt="hospital"
-              className="rounded-3xl shadow-2xl w-full max-w-md"
+              className="rounded-3xl shadow-2xl w-full max-w-sd"
             />
           </div>
         </div>
       </section>
 
       {/* ================= TRUST / FEATURES ================= */}
-      <section className="bg-white py-20 px-8">
+      <section className="bg-gray-300 py-20 px-8">
         <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-800">
+          <h2 className="text-3xl font-bold text-black">
             Why Choose Our Platform?
           </h2>
           <p className="mt-3 text-gray-500">
@@ -106,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* ================= IMAGE STRIP ================= */}
-      <section className="bg-gray-50 py-12 px-8">
+      <section className="bg-gray-300 py-12 px-8">
         <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
           <img
             className="rounded-2xl shadow-md"
@@ -127,11 +119,11 @@ export default function Home() {
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="bg-gradient-to-r from-blue-200 to-green-200 py-16 px-8">
+      <footer className="bg-gradient-to-r from-blue-100 to-green-100 py-16 px-8">
         <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
           <div>
             <h3 className="text-xl font-bold">Wellness Marketplace</h3>
-            <p className="mt-2 text-sm text-blue-600">
+            <p className="mt-2 text-sm text-green-600">
               A modern healthcare & wellness appointment platform for patients
               and practitioners.
             </p>
@@ -155,7 +147,7 @@ export default function Home() {
           </div>
         </div>
 
-        <p className="text-center text-xs text-blue-800 mt-8">
+        <p className="text-center text-xs text-gray-500 mt-8">
           © 2026 Wellness Marketplace. All rights reserved.
         </p>
       </footer>

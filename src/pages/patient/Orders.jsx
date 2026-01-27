@@ -63,7 +63,7 @@ export default function Orders() {
                 <button
                   onClick={() => handleRemove(order.id)}
                   className="w-full bg-red-500 text-white py-2 rounded-xl hover:bg-red-600 transition font-semibold">
-                  ❌ Remove
+                  ❌ Cancel Order
                 </button>
               </div>
             ))}

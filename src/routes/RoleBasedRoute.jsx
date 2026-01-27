@@ -1,13 +1,18 @@
-import React from "react";
+// src/routes/RoleBasedRoute.jsx
 import { Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
-export default function RoleBasedRoute({ role, children }) {
-  const userRole = localStorage.getItem("role");
+export default function RoleBasedRoute({ role: allowedRole, children }) {
+  const { user, role } = useAuth();
 
-  if (userRole !== role) {
-    // If user role doesn't match, redirect to login
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (allowedRole && role !== allowedRole) {
     return <Navigate to="/login" replace />;
   }
 
   return children;
 }
+

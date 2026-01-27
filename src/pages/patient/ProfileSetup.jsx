@@ -1,208 +1,102 @@
-import React, { useState, useEffect, useRef } from "react";
+// src/pages/patient/PatientProfileSetup.jsx
+import React, { useEffect, useState, useRef } from "react"; 
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 export default function PatientProfileSetup() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const fileRef = useRef();
-
-  const user = JSON.parse(localStorage.getItem("user"));
-  const savedProfile = JSON.parse(localStorage.getItem("patientProfile"));
 
   const [profile, setProfile] = useState({
     name: "",
+    email: "",
     age: "",
     gender: "",
     phone: "",
-    Email: "",
     address: "",
-    city: "",
-    state: "",
-    bio: "",
-    photo: null,
+    photo: "",
   });
 
+  // 🔐 LOAD PROFILE (EMAIL BASED)
   useEffect(() => {
-    if (savedProfile) {
-      setProfile(savedProfile);
-    } else if (user?.name) {
-      setProfile((p) => ({ ...p, name: user.name }));
+    if (!user?.email) return;
+
+    const saved = localStorage.getItem(`patient_profile_${user.email}`);
+
+    if (saved) {
+      setProfile(JSON.parse(saved));
+    } else {
+      setProfile({ ...profile, email: user.email });
     }
-  }, []);
- 
+  }, [user]);
+
+ // INPUT CHANGE
+  const handleChange = (e) => {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
+  };
+
+  // PHOTO UPLOAD
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = () => {
-      setProfile((p) => ({ ...p, photo: reader.result }));
-    };
+    reader.onload = () =>
+      setProfile({ ...profile, photo: reader.result });
     reader.readAsDataURL(file);
   };
 
   const removePhoto = () => {
-    setProfile((p) => ({ ...p, photo: null }));
+    setProfile({ ...profile, photo: "" });
   };
 
+  // 💾 SAVE PROFILE
   const handleSave = () => {
-    // VALIDATION
-    if (!profile.name.trim()) {
-      alert("Name is required");
-      return;
-    }
-    if (!profile.age || profile.age <= 0) {
-      alert("Enter valid age");
-      return;
-    }
-    if (!profile.phone || profile.phone.length < 10) {
-      alert("Enter valid phone number");
-      return;
-    }
-    if (!profile.bio || profile.bio.length < 10) {
-      alert("Bio must be at least 10 characters");
-      return;
-    }
-
-    localStorage.setItem("patientProfile", JSON.stringify(profile));
-
-    const existingUser = JSON.parse(localStorage.getItem("user"));
-
-    const updatedUser = {
-      ...existingUser,
-      name: profile.name,
-      photo: profile.photo,
-    };
-    localStorage.setItem("user", JSON.stringify(updatedUser));
-
-    
-    window.dispatchEvent(new Event("storage"));
+    localStorage.setItem(
+      `patient_profile_${user.email}`,
+      JSON.stringify(profile)
+    );
     navigate("/patient/dashboard");
   };
-
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center px-4 py-10">
-      <div className="w-full max-w-xl bg-white p-8 rounded-4xl shadow-lg">
+    <div className="min-h-screen bg-gray-100 flex justify-center pt-10 px-4">
+      <div className="bg-white w-full max-w-xl rounded-xl shadow p-6">
+        <h2 className="text-2xl font-bold text-center mb-6">Patient Profile</h2>
 
-        <h2 className="text-2xl font-bold text-center text-blue-700 mb-6">
-          Patient Profile
-        </h2>
-
+        {/* PROFILE PHOTO */}
         <div className="flex flex-col items-center mb-6">
           <div
             onClick={() => fileRef.current.click()}
             className="w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold cursor-pointer overflow-hidden"
           >
-            {profile.photo ? (
-              <img
-                src={profile.photo}
-                alt="profile"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              profile.name?.charAt(0)?.toUpperCase() || "U"
-            )}
+            {profile.photo ? <img src={profile.photo} alt="profile" className="w-full h-full object-cover" /> : profile.name?.charAt(0)?.toUpperCase() || "P"}
           </div>
-
           {profile.photo && (
-            <button
-              onClick={removePhoto}
-              className="mt-2 text-sm text-red-600"
-            >
-              Remove Photo
-            </button>
+            <button onClick={removePhoto} className="text-sm text-red-600 mt-2">Remove Photo</button>
           )}
-
-          <input
-            type="file"
-            ref={fileRef}
-            className="hidden"
-            accept="image/*"
-            onChange={handlePhotoChange}
-          />
+          <input type="file" ref={fileRef} className="hidden" accept="image/*" onChange={handlePhotoChange} />
         </div>
 
+        {/* FORM */}
         <div className="space-y-4">
-
-          <input
-            type="text"
-            placeholder="Full Name"
-            value={profile.name}
-            onChange={(e) =>
-              setProfile({ ...profile, name: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          />
-
-          <input
-            type="number"
-            placeholder="Age"
-            value={profile.age}
-            onChange={(e) =>
-              setProfile({ ...profile, age: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          />
-
-          <select
-            value={profile.gender}
-            onChange={(e) =>
-              setProfile({ ...profile, gender: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          >
+          <input type="text" name="name" placeholder="Full Name" value={profile.name} onChange={handleChange} className="w-full border p-3 rounded" />
+          <input type="email" name="email" value={profile.email} disabled className="w-full border p-3 rounded bg-gray-100 cursor-not-allowed" />
+          <input type="number" name="age" placeholder="Age" value={profile.age} onChange={handleChange} className="w-full border p-3 rounded" />
+          <select name="gender" value={profile.gender} onChange={handleChange} className="w-full border p-3 rounded">
             <option value="">Select Gender</option>
-            <option>Male</option>
             <option>Female</option>
+            <option>Male</option>
             <option>Other</option>
           </select>
-
-          <input
-            type="tel"
-            placeholder="Phone Number"
-            value={profile.phone}
-            onChange={(e) =>
-              setProfile({ ...profile, phone: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          />
-
-          <textarea
-            placeholder="Short Bio (about you)"
-            value={profile.bio}
-            onChange={(e) =>
-              setProfile({ ...profile, bio: e.target.value })
-            }
-            rows="3"
-            className="w-full p-3 border rounded-lg resize-none"
-          />
-
-          <input
-            type="text"
-            placeholder="City"
-            value={profile.city}
-            onChange={(e) =>
-              setProfile({ ...profile, city: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          />
-
-          <input
-            type="text"
-            placeholder="State"
-            value={profile.state}
-            onChange={(e) =>
-              setProfile({ ...profile, state: e.target.value })
-            }
-            className="w-full p-3 border rounded-lg"
-          />
+          <input type="text" name="phone" placeholder="Phone Number" value={profile.phone} onChange={handleChange} className="w-full border p-3 rounded" />
+          <textarea name="address" placeholder="Address" value={profile.address} onChange={handleChange} rows="3" className="w-full border p-3 rounded" />
         </div>
 
-        <button
-          onClick={handleSave}
-          className="mt-6 w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition" >Save & Continue
+        <button onClick={handleSave} className="w-full bg-blue-600 text-white py-3 rounded mt-6 font-semibold hover:bg-blue-700">
+          Save & Continue
         </button>
       </div>
     </div>
   );
 }
-

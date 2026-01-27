@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react"; 
+// src/pages/practitioner/PractitionerDetail.jsx
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { Star } from "lucide-react";
 
@@ -7,7 +8,12 @@ export default function PractitionerDetail() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const patient = JSON.parse(localStorage.getItem("patientProfile")) || { name: "Guest" };
+  // Fetch logged-in user (must match dashboard logic)
+  const user = JSON.parse(localStorage.getItem("authUser")); // dashboard ke 'user'
+  const patientProfile = JSON.parse(
+    localStorage.getItem(`patient_profile_${user?.email}`)
+  ) || { name: "Guest", email: user?.email };
+
   const rescheduleData = location.state;
 
   const [practitioner, setPractitioner] = useState(null);
@@ -18,6 +24,7 @@ export default function PractitionerDetail() {
   const [problem, setProblem] = useState("");
   const [success, setSuccess] = useState(false);
 
+  // Fetch practitioner, slots, and appointments
   useEffect(() => {
     fetch("/db.json")
       .then((res) => res.json())
@@ -33,10 +40,11 @@ export default function PractitionerDetail() {
       .catch(console.error);
   }, [id]);
 
+  // Pre-fill reschedule data
   useEffect(() => {
     if (rescheduleData?.reschedule) {
-      setSelectedDate(rescheduleData.oldDate);
-      setSelectedSlot(rescheduleData.oldTime);
+      setSelectedDate(rescheduleData.oldDate || "");
+      setSelectedSlot(rescheduleData.oldTime || "");
     }
   }, [rescheduleData]);
 
@@ -46,8 +54,10 @@ export default function PractitionerDetail() {
       return;
     }
 
+    // Fetch all existing appointments
     let allAppointments = JSON.parse(localStorage.getItem("appointments")) || appointments;
 
+    // Remove old appointment if rescheduling
     if (rescheduleData?.reschedule) {
       allAppointments = allAppointments.filter((a) => a.id !== rescheduleData.appointmentId);
     }
@@ -57,7 +67,8 @@ export default function PractitionerDetail() {
       practitionerId: String(practitioner.id),
       practitionerName: practitioner.name,
       specialization: practitioner.specialization,
-      patientName: patient.name,
+      patientName: patientProfile.name,  // matches dashboard
+      patientEmail: patientProfile.email,
       problem,
       date: selectedDate,
       time: selectedSlot,
@@ -136,10 +147,10 @@ export default function PractitionerDetail() {
     )
     .map((a) => a.time);
 
-  const availableSlots = slots;  
-  const displaySlots = selectedDate
-    ? availableSlots.map((s) => ({ ...s, isBooked: bookedSlots.includes(s.time) }))
-    : availableSlots.map((s) => ({ ...s, isBooked: false }));
+  const displaySlots = slots.map((s) => ({
+    ...s,
+    isBooked: selectedDate ? bookedSlots.includes(s.time) : false,
+  }));
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
@@ -162,7 +173,7 @@ export default function PractitionerDetail() {
         <label className="font-semibold">Select Date</label>
         <input
           type="date"
-          value={selectedDate}
+          value={selectedDate || ""}
           min={new Date().toISOString().split("T")[0]}
           onChange={(e) => {
             setSelectedDate(e.target.value);
@@ -196,7 +207,7 @@ export default function PractitionerDetail() {
         <div className="mt-6">
           <label className="font-semibold">Describe your problem</label>
           <textarea
-            value={problem}
+            value={problem || ""}
             onChange={(e) => setProblem(e.target.value)}
             rows={3}
             className="w-full border rounded-xl p-3 mt-2"
