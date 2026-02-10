@@ -70,7 +70,7 @@ export default function PatientProfileSetup() {
             onClick={() => fileRef.current.click()}
             className="w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold cursor-pointer overflow-hidden"
           >
-            {profile.photo ? <img src={profile.photo} alt="profile" className="w-full h-full object-cover" /> : profile.name?.charAt(0)?.toUpperCase() || "P"}
+            {profile.photo ? <img src={profile.photo} alt="profile" className="w-full h-full object-cover" /> : profile.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
           {profile.photo && (
             <button onClick={removePhoto} className="text-sm text-red-600 mt-2">Remove Photo</button>

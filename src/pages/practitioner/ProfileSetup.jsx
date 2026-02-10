@@ -105,7 +105,7 @@ export default function PractitionerProfileSetup() {
                 className="w-full h-full object-cover"
               />
             ) : (
-              profile.name?.charAt(0)?.toUpperCase() || "P"
+              profile.name?.charAt(0)?.toUpperCase() || "U"
             )}
           </div>
 
